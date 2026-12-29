@@ -1,0 +1,139 @@
+[
+  {
+    "name": "Student signs in, saves profile and submits a print order",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "authentication restoration",
+      "profile creation",
+      "optional profile photo upload",
+      "document upload",
+      "order creation",
+      "order history"
+    ],
+    "description": "Verifies a student can save contact details and an optional profile photo, upload a document and see the created order.",
+    "steps": [
+      "Sign in as a student account",
+      "Open My profile and enter a name, WhatsApp number, institution and location",
+      "Upload a small JPG profile photo and save the profile",
+      "Create a new order, choose Colour, attach a small PDF and submit",
+      "Open My orders"
+    ],
+    "expected": "The profile saves with its photo and the new print order appears with a generated reference and Received status."
+  },
+  {
+    "name": "Student cannot submit an order without a document",
+    "viewport": "mobile",
+    "covers": [
+      "required document validation",
+      "mobile order form"
+    ],
+    "description": "Verifies an order without an attached document is blocked with a visible message.",
+    "steps": [
+      "Sign in as a student account with a saved profile",
+      "Open New order",
+      "Leave the document upload empty",
+      "Submit the order"
+    ],
+    "expected": "A visible message asks the student to attach a document and no order is created."
+  },
+  {
+    "name": "Staff manages customer details, documents and new-order alerts",
+    "viewport": "desktop",
+    "covers": [
+      "staff role authorization",
+      "customer profile photo display",
+      "customer contact details",
+      "secure uploaded document preview",
+      "new order push notification subscription",
+      "order status transition",
+      "order status notification"
+    ],
+    "description": "Verifies staff can review the customer's photo and contact details, open the uploaded print file, enable new-order alerts and update order status.",
+    "setup": [
+      "Create a student order with a saved profile photo",
+      "Sign in as an invited staff member"
+    ],
+    "steps": [
+      "Open Staff desk",
+      "Enable new-order alerts",
+      "Review the customer name, photo, WhatsApp number and institution",
+      "Open the uploaded document preview",
+      "Change the order status to Printing"
+    ],
+    "expected": "The staff desk shows customer information and the uploaded document, alerts are enabled, and the order status changes to Printing."
+  },
+  {
+    "name": "Student data is private and staff access is protected",
+    "viewport": "mobile",
+    "covers": [
+      "student order privacy",
+      "protected staff routes",
+      "sign out"
+    ],
+    "description": "Verifies a student sees only their own orders and cannot access staff-only order management.",
+    "steps": [
+      "Sign in as a student account",
+      "Open My orders",
+      "Attempt to open the Staff desk route or staff API",
+      "Sign out"
+    ],
+    "expected": "Only the student's orders are visible, staff API requests are denied, and the app returns to the signed-out screen."
+  },
+  {
+    "name": "Staff receives order details and sees document retention state",
+    "viewport": "desktop",
+    "covers": [
+      "owner email notification after order save",
+      "staff dashboard document download link",
+      "seven-day uploaded-document retention",
+      "order history retained after file expiry"
+    ],
+    "description": "Verifies new orders produce an owner notification with a staff dashboard link and that expired files are clearly distinguished while order records remain.",
+    "steps": [
+      "Sign in as a staff member and open Staff desk",
+      "Open an order with a recently uploaded document",
+      "Verify the document preview or download link is available",
+      "Open an order marked as past the seven-day retention period"
+    ],
+    "expected": "Recent orders provide a document download link. Expired orders show that the document file was deleted while the order details remain available."
+  },
+  {
+    "name": "Dedicated admin receives orders and sends customer progress updates",
+    "viewport": "desktop",
+    "covers": [
+      "dedicated admin role invitation",
+      "admin-only order dashboard",
+      "document and sender details",
+      "Sierra Leone order received timestamp",
+      "manual customer progress notification",
+      "admin email alert for new orders"
+    ],
+    "description": "Verifies the dedicated admin account can review incoming documents and customer information, see submission time, and send a progress notification.",
+    "steps": [
+      "Sign in as the invited admin account using dewivo.org@gmail.com",
+      "Open Admin Desk and review a newly submitted order",
+      "Verify the document link, sender details and Sierra Leone submission date and time",
+      "Select a progress status and click Notify customer"
+    ],
+    "expected": "The admin sees the incoming order details and document link, and the customer receives a status notification through supported signed-in email or push channels."
+  },
+  {
+    "name": "Student uses the mobile bottom navigation and sees service information",
+    "viewport": "mobile",
+    "covers": [
+      "mobile bottom navigation",
+      "homepage service highlights",
+      "campus delivery shift information",
+      "responsive customer homepage"
+    ],
+    "description": "Verifies the mobile customer interface exposes the four main destinations and the homepage service and delivery information without horizontal overflow.",
+    "steps": [
+      "Sign in as a student account",
+      "Verify Home, New order, My orders and Profile appear in the bottom navigation",
+      "Open New order and return to Home",
+      "Review the service highlights and three campus delivery shift times"
+    ],
+    "expected": "The customer can navigate between the four destinations using the bottom bar and can read the service highlights and delivery times on a mobile screen."
+  }
+]

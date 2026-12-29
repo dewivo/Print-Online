@@ -1,0 +1,14 @@
+{
+  "methods": ["google", "email"],
+  "headline": "Sign in to Good Choice Stationery",
+  "subtitle": "Create an account to upload documents and track your print orders.",
+  "style": {
+    "mode": "light",
+    "accentColor": "#43258b",
+    "backgroundColor": "#f6f7f9",
+    "panelColor": "#ffffff",
+    "textColor": "#18202b",
+    "fontFamily": "DM Sans, system-ui, sans-serif",
+    "borderRadius": 12
+  }
+}

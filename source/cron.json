@@ -1,0 +1,8 @@
+[
+  {
+    "name": "delete-expired-print-documents",
+    "cron": "15 2 * * *",
+    "handler": "cleanupExpiredDocuments",
+    "timezone": "UTC"
+  }
+]
